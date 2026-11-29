@@ -1,8 +1,9 @@
 name: Hourly satellite refresh
 
+# Hourly schedule switched off 30 Nov 2026: the Morning ocean data job (daily-data.yml) now runs
+# twice a day (about 3:37am and 12:37pm NZDT) and fetches everything this job did.
+# Still available to run by hand from the Actions tab for a quick satellite refresh.
 on:
-  schedule:
-    - cron: "7 15-23,0-7 * * *"   # hourly 4am to 8pm NZDT: new Himawari scans, MUR, chlorophyll passes, altimetry (NOAA only, no Open-Meteo)
   workflow_dispatch: {}
 
 concurrency:
